@@ -1,0 +1,97 @@
+{
+  "1. Ends with 'ab' (M1 Validation Example)": {
+    "description": "Recognizes (a|b)*ab using an ε-transition from q0 to q1.",
+    "states": [
+      "q0",
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start_state": "q0",
+    "final_states": [
+      "q3"
+    ],
+    "transitions_text": "q0, a -> q0\nq0, b -> q0\nq0, ε -> q1\nq1, a -> q2\nq2, b -> q3",
+    "sample_accept": "aab",
+    "sample_reject": "aba"
+  },
+  "2. Epsilon-Accepting Start State": {
+    "description": "Accepts empty string ε because q1 ∈ ε-closure(q0) and q1 ∈ F.",
+    "states": [
+      "q0",
+      "q1",
+      "q2"
+    ],
+    "alphabet": [
+      "0",
+      "1"
+    ],
+    "start_state": "q0",
+    "final_states": [
+      "q1"
+    ],
+    "transitions_text": "q0, ε -> q1\nq0, 0 -> q2\nq2, 1 -> q1",
+    "sample_accept": "ε",
+    "sample_reject": "0"
+  },
+  "3. Epsilon-Cycle Loop": {
+    "description": "Contains an ε-cycle q0 ↔ q1 to verify cycle-safe closure traversal.",
+    "states": [
+      "q0",
+      "q1",
+      "q2"
+    ],
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start_state": "q0",
+    "final_states": [
+      "q2"
+    ],
+    "transitions_text": "q0, ε -> q1\nq1, ε -> q0\nq1, a -> q2\nq2, b -> q2",
+    "sample_accept": "ab",
+    "sample_reject": "b"
+  },
+  "4. Incomplete Transitions (Trap State Demo)": {
+    "description": "Demonstrates explicit dead/trap state D_dead = ∅ creation for missing transitions.",
+    "states": [
+      "q0",
+      "q1"
+    ],
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start_state": "q0",
+    "final_states": [
+      "q1"
+    ],
+    "transitions_text": "q0, a -> q1",
+    "sample_accept": "a",
+    "sample_reject": "b"
+  },
+  "5. Unreachable State Pruning": {
+    "description": "Includes isolated unreachable state q_iso which subset construction prunes.",
+    "states": [
+      "q0",
+      "q1",
+      "q_iso"
+    ],
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start_state": "q0",
+    "final_states": [
+      "q1"
+    ],
+    "transitions_text": "q0, a -> q1\nq1, b -> q1\nq_iso, a -> q1",
+    "sample_accept": "ab",
+    "sample_reject": "aa"
+  }
+}
